@@ -22,10 +22,10 @@ def test_delete_bucket(s3, capsys):
     delete_result = runpy.run_path(SCRIPT_DELETE)
 
     output = capsys.readouterr().out  # everything the script printed
-    print("--------------------")
-    print("CREATE:", create_result["response"]["Location"])
-    print("DELETE:", delete_result["response"]["ResponseMetadata"]["HTTPStatusCode"])
-    print("--------------------")
+    # print("--------------------")
+    # print("CREATE:", create_result["response"]["Location"])
+    # print("DELETE:", delete_result["response"]["ResponseMetadata"]["HTTPStatusCode"])
+    # print("--------------------")
     assert "Bucket deleted, status: 204" in output
     assert 204 == delete_result["response"]["ResponseMetadata"]["HTTPStatusCode"]
     assert s3.list_buckets()["Buckets"] == []
