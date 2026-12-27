@@ -7,6 +7,8 @@ Bash and Python (boto3) automation scripts
 | Script | Purpose | Changes AWS? |
 |---|---|---|
 | `boto3/01_s3_list.py` | List all S3 buckets | No |
+| `boto3/02_s3_create.py` | Create an S3 bucket | **Yes** |
+| `boto3/03_s3_delete.py` | Delete an S3 bucket (it must be empty) | **Yes** |
 
 ## Architecture
 
