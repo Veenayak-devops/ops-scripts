@@ -6,19 +6,25 @@ from botocore.exceptions import (
     ClientError,
 )
 
+if len(sys.argv) != 2:
+    print("Usage: python 02_s3_create.py <bucket-name>")
+    sys.exit(1)
+
+bucket_name = sys.argv[1]
+
 client = boto3.client("s3", region_name="ap-south-1")
 
 
 try:
     response = client.create_bucket(
-        Bucket=sys.argv[1],
+        Bucket=bucket_name,
         CreateBucketConfiguration={
             "LocationConstraint": "ap-south-1",
             "Tags": [
                 {"Key": "Environment", "Value": "Development"},
                 {"Key": "Project", "Value": "DevOps"},
             ],
-        }
+        },
     )
     print("Bucket created:", response["Location"])
 
