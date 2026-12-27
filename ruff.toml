@@ -1,0 +1,3 @@
+[lint.isort]
+# The boto3/ folder shares its name with the library; treat imports as the library.
+known-third-party = ["boto3"]

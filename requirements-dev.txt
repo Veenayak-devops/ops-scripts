@@ -1,0 +1,6 @@
+moto[all]
+pytest
+ruff
+boto3[crt]
+awscrt
+boto3
