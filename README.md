@@ -27,7 +27,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python boto3/01_s3_list.py   # needs AWS credentials
+# These need AWS credentials
+python boto3/01_s3_list.py
+python boto3/02_s3_create.py my-bucket   # use your own unique bucket name
+python boto3/03_s3_delete.py my-bucket   # deletes that bucket
 ```
 
 Checks (no AWS account needed):
