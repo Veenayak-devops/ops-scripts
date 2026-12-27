@@ -1,8 +1,10 @@
+import sys
+
 import boto3
 
-client = boto3.client("s3")
+client = boto3.client("s3", region_name="ap-south-1")
 response = client.create_bucket(
-    Bucket="my-bucket-name-qqqqq1111",
+    Bucket=sys.argv[1],
     CreateBucketConfiguration={
         "LocationConstraint": "ap-south-1",
         "Tags": [

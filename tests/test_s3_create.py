@@ -7,6 +7,7 @@ from moto import mock_aws
 def test_create_bucket(monkeypatch):
     monkeypatch.setenv("AWS_DEFAULT_REGION", "ap-south-1")
     monkeypatch.delenv("AWS_PROFILE", raising=False)
+    monkeypatch.setattr("sys.argv", ["script", "my-bucket-name-qqqqq1111"])
 
     with mock_aws():
         # 1. Run your real script inside fake AWS
@@ -23,6 +24,7 @@ def test_create_bucket(monkeypatch):
 def test_create_bucket_fail(monkeypatch):
     monkeypatch.setenv("AWS_DEFAULT_REGION", "ap-south-1")
     monkeypatch.delenv("AWS_PROFILE", raising=False)
+    monkeypatch.setattr("sys.argv", ["script", "my-bucket-name-qqqqq1111"])
 
     with mock_aws():
         # 1. Run your real script inside fake AWS

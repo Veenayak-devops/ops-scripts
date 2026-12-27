@@ -12,6 +12,7 @@ SCRIPT_DELETE = "boto3/03_s3_delete.py"
 def s3(monkeypatch):
     monkeypatch.setenv("AWS_DEFAULT_REGION", "ap-south-1")
     monkeypatch.delenv("AWS_PROFILE", raising=False)
+    monkeypatch.setattr("sys.argv", ["script", "my-bucket-name-qqqqq1111"])
     with mock_aws():
         yield boto3.client("s3")  # the test runs here, inside fake AWS
 
