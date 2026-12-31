@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import boto3
 
@@ -7,7 +7,7 @@ client = boto3.client("ec2", region_name="ap-south-1")
 
 def find_snapshots_older_than(snapshots, now=None):
     if now is None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
     cutoff = now - timedelta(days=180)
     return [snapshot for snapshot in snapshots if snapshot["StartTime"] < cutoff]
 

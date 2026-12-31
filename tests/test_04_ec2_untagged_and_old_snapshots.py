@@ -1,7 +1,7 @@
-from datetime import datetime, timedelta, timezone
+import runpy
+from datetime import UTC, datetime, timedelta
 
 import boto3
-import runpy
 from moto import mock_aws
 
 
@@ -63,7 +63,7 @@ def test_finds_snapshots_older_than_180_days(monkeypatch):
     with mock_aws():
         output = runpy.run_path("boto3/04_ec2_untagged_and_old_snapshots.py")
 
-    now = datetime(2026, 12, 31, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 31, tzinfo=UTC)
     snapshots = [
         {
             "SnapshotId": "snap-old",
